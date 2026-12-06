@@ -8,8 +8,6 @@
 
 4、Jupyter Notebook文件应该在VS Code中打开，需按照以下教程安装Live Server（Go Live）插件。
 
-
-
 Live Server（Go Live）安装使用教程
 
 引入：为什么在 ipynb 里打开 HTML，必须先在 VS Code 添加插件
@@ -39,17 +37,7 @@ Live Server（Go Live）安装使用教程
 - 启动成功后按钮文字变成 `Port: 5500`，表示服务跑在 5500 端口；再点一次即停止。
 - 另一种启动方式：左侧文件树右键 `ECOD图解.html` → **Open with Live Server**，直接定位到该页面。
 
-第 4 步：在 ipynb 里点链接，并用浏览器打开
-
-- 保持 Go Live 亮起的状态，在 markdown cell 里放：
-
-```
-[👉 在浏览器打开 ECOD图解](http://127.0.0.1:5500/ECOD图解.html)
-```
-
-- 点击该链接，默认用系统默认浏览器打开。
-- 点击后想指定浏览器：设置 `workbench.externalBrowser`，可填 `chrome`、`edge`、`firefox` 或 `default`。
-- `workbench.browser.openLocalhostLinks` 控制 127.0.0.1 链接的去向：保持 `false` 时点击走外部浏览器；改成 `true` 则在 VS Code 内部标签页打开。
+第 4 步：在 ipynb 里点链接
 
 可选设置（默认不用动）
 
@@ -62,6 +50,12 @@ Live Server（Go Live）安装使用教程
 常见问题
 
 - **点链接连不上**：先确认 Go Live 已亮起、按钮显示 Port:5500；端口被占用时它会自动换到 5501，链接里的端口也要跟着改。
+- **中文文件名 404**：把链接里的中文做百分号编码，或直接把 html 改成英文名。
+
+核心结论
+
+- 逻辑链：ipynb 里的 http 链接需要本地服务器 → VS Code 添加 Live Server 插件 → Open Folder 建立根目录 → 点 Go Live → 点链接用浏览器打开。
+- 文件夹根目录是前提，Go Live 是启动动作，顺序不能反。
 - **中文文件名 404**：把链接里的中文做百分号编码，或直接把 html 改成英文名。
 
 核心结论
